@@ -517,3 +517,71 @@ button:hover {
     }
 
 }
+/* TEAM MEMBERS SECTION */
+
+.team-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.team-section h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.team-subtitle {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.team-card {
+    padding: 25px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+}
+
+.member-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.team-card h3 {
+    margin: 10px 0;
+    font-size: 21px;
+}
+
+.team-card p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+
+    .team-container {
+        grid-template-columns: 1fr;
+    }
+
+}
