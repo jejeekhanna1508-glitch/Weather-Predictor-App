@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Prediction Model</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================
+     HEADER
+======================================== -->
+
+<header class="header">
+
+    <div class="logo">
+
+        🌦️ Weather Prediction
+
+    </div>
+
+    <div class="header-subtitle">
+
+        Numerical Methods
+
+    </div>
+
+</header>
+
+
+
+<!-- ========================================
+     MAIN CONTENT
+======================================== -->
+
+<main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+
+            <h1>
+                Weather Prediction Model
+            </h1>
+
+            <p>
+                Temperature forecasting using numerical methods
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================
+         STATISTICS
+    ======================================== -->
+
+    <section class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📊
+            </div>
+
+            <div>
+
+                <p class="stat-title">
+                    Historical Records
+                </p>
+
+                <h2 id="recordCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🌡️
+            </div>
+
+            <div>
+
+                <p class="stat-title">
+                    Temperature
+                </p>
+
+                <h2>
+                    °C
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🔮
+            </div>
+
+            <div>
+
+                <p class="stat-title">
+                    Forecast
+                </p>
+
+                <h2>
+                    1–7 Days
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📐
+            </div>
+
+            <div>
+
+                <p class="stat-title">
+                    Method
+                </p>
+
+                <h2>
+                    FDM
+                </h2>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ========================================
+         PREDICTION CONTROLS
+    ======================================== -->
+
+    <section class="panel">
+
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Prediction Controls
+                </h2>
+
+                <p>
+                    Configure your temperature forecast
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="controls">
+
+
+            <!-- CSV FILE -->
+
+            <div class="control-group">
+
+                <label for="weatherFile">
+                    Weather Dataset
+                </label>
+
+                <input
+                    type="file"
+                    id="weatherFile"
+                    accept=".csv"
+                >
+
+                <small>
+                    Upload a CSV weather dataset
+                </small>
+
+            </div>
+
+
+
+            <!-- FORECAST DAYS -->
+
+            <div class="control-group">
+
+                <label for="forecastDays">
+                    Forecast Period
+                </label>
+
+                <select id="forecastDays">
+
+                    <option value="1">
+                        1 Day
+                    </option>
+
+                    <option value="2">
+                        2 Days
+                    </option>
+
+                    <option value="3" selected>
+                        3 Days
+                    </option>
+
+                    <option value="4">
+                        4 Days
+                    </option>
+
+                    <option value="5">
+                        5 Days
+                    </option>
+
+                    <option value="6">
+                        6 Days
+                    </option>
+
+                    <option value="7">
+                        7 Days
+                    </option>
+
+                </select>
+
+                <small>
+                    Select prediction horizon
+                </small>
+
+            </div>
+
+
+
+            <!-- BUTTON -->
+
+            <div class="control-group button-group">
+
+                <button id="predictButton">
+
+                    🚀 Run Prediction
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================
+         PREDICTION RESULTS
+    ======================================== -->
+
+    <section class="panel">
+
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Prediction Results
+                </h2>
+
+                <p>
+                    Your forecast will appear here
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            id="predictionResult"
+            class="result-box"
+        >
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🌤️
+                </div>
+
+                <h3>
+                    No prediction yet
+                </h3>
+
+                <p>
+                    Upload weather data and click
+                    <strong>Run Prediction</strong>.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ========================================
+         ACCURACY
+    ======================================== -->
+
+    <section class="panel">
+
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    📏 Prediction Accuracy
+                </h2>
+
+                <p>
+                    Error measurements for the prediction
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="accuracyResult"
+            class="result-box"
+        >
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📊
+                </div>
+
+                <h3>
+                    No accuracy results yet
+                </h3>
+
+                <p>
+                    Run prediction to calculate MAE and RMSE.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ========================================
+         ACTUAL VS PREDICTED GRAPH + TABLE
+    ======================================== -->
+
+    <section class="panel">
+
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    📊 Actual vs Predicted Temperature
+                </h2>
+
+                <p>
+                    Comparison between actual historical
+                    temperature and FDM predicted temperature
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- GRAPH -->
+
+        <div
+            style="
+                width: 100%;
+                height: 400px;
+                margin-bottom: 30px;
+            "
+        >
+
+            <canvas
+                id="comparisonChart"
+            ></canvas>
+
+        </div>
+
+
+
+        <!-- TABLE -->
+
+        <div
+            id="comparisonResult"
+            class="result-box"
+        >
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📊
+                </div>
+
+                <h3>
+                    No comparison yet
+                </h3>
+
+                <p>
+                    Run the prediction to compare
+                    actual and predicted temperatures.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ========================================
+         ABOUT MODEL
+    ======================================== -->
+
+    <section class="about">
+
+
+        <h2>
+            About the Model
+        </h2>
+
+        <p>
+            This application uses historical temperature
+            observations and numerical methods to estimate
+            future temperatures.
+        </p>
+
+
+
+        <div class="method-cards">
+
+
+            <div class="method-card">
+
+                <span>
+                    01
+                </span>
+
+                <h3>
+                    Data Collection
+                </h3>
+
+                <p>
+                    Historical weather observations are
+                    used as input data.
+                </p>
+
+            </div>
+
+
+
+            <div class="method-card">
+
+                <span>
+                    02
+                </span>
+
+                <h3>
+                    Interpolation
+                </h3>
+
+                <p>
+                    Missing temperature values can be
+                    estimated from surrounding observations.
+                </p>
+
+            </div>
+
+
+
+            <div class="method-card">
+
+                <span>
+                    03
+                </span>
+
+                <h3>
+                    Prediction
+                </h3>
+
+                <p>
+                    Finite Difference Method is used to
+                    forecast future temperature.
+                </p>
+
+            </div>
+
+
+
+            <div class="method-card">
+
+                <span>
+                    04
+                </span>
+
+                <h3>
+                    Evaluation
+                </h3>
+
+                <p>
+                    MAE and RMSE are used to evaluate
+                    prediction accuracy.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+
+<footer class="footer">
+
+    <p>
+        Weather Prediction Model Using Numerical Methods
+    </p>
+
+    <p>
+        Capstone Project
+    </p>
+
+</footer>
+
+
+
+<!-- ========================================
+     CHART.JS
+======================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- ========================================
+     OUR JAVASCRIPT
+======================================== -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

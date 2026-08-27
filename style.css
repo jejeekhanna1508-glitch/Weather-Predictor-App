@@ -1,0 +1,519 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef6ff,
+            #f8fbff
+        );
+
+    color: #1f2937;
+
+    min-height: 100vh;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: #ffffff;
+
+    padding: 20px 6%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.logo {
+    font-size: 22px;
+
+    font-weight: 700;
+
+    color: #2563eb;
+}
+
+
+.header-subtitle {
+    color: #6b7280;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 40px auto;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #38bdf8
+        );
+
+    color: white;
+
+    padding: 45px;
+
+    border-radius: 20px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 15px 35px rgba(37, 99, 235, 0.18);
+}
+
+
+.hero h1 {
+    font-size: 40px;
+
+    margin-bottom: 10px;
+}
+
+
+.hero p {
+    font-size: 18px;
+
+    opacity: 0.9;
+}
+
+
+/* =========================
+   STAT CARDS
+========================= */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+.stat-card {
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+
+.stat-icon {
+    font-size: 30px;
+
+    background: #eff6ff;
+
+    padding: 12px;
+
+    border-radius: 12px;
+}
+
+
+.stat-title {
+    font-size: 13px;
+
+    color: #6b7280;
+
+    margin-bottom: 5px;
+}
+
+
+.stat-card h2 {
+    font-size: 21px;
+
+    color: #111827;
+}
+
+
+/* =========================
+   PANELS
+========================= */
+
+.panel {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    margin-bottom: 25px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+
+.panel-header {
+    margin-bottom: 25px;
+}
+
+
+.panel-header h2 {
+    font-size: 23px;
+
+    margin-bottom: 6px;
+}
+
+
+.panel-header p {
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+    display: grid;
+
+    grid-template-columns:
+        1.5fr 1fr 1fr;
+
+    gap: 20px;
+
+    align-items: end;
+}
+
+
+.control-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.control-group label {
+    font-weight: 600;
+
+    font-size: 14px;
+}
+
+
+.control-group small {
+    color: #6b7280;
+
+    font-size: 12px;
+}
+
+
+input[type="file"],
+select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 9px;
+
+    background: white;
+
+    font-size: 14px;
+}
+
+
+input[type="file"]:focus,
+select:focus {
+    outline: 2px solid #93c5fd;
+
+    border-color: #2563eb;
+}
+
+
+button {
+    border: none;
+
+    padding: 13px 20px;
+
+    border-radius: 9px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+button:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result-box {
+    min-height: 180px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    border: 1px dashed #cbd5e1;
+}
+
+
+.empty-state {
+    text-align: center;
+
+    padding: 30px;
+}
+
+
+.empty-icon {
+    font-size: 45px;
+
+    margin-bottom: 10px;
+}
+
+
+.empty-state h3 {
+    margin-bottom: 8px;
+}
+
+
+.empty-state p {
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    margin-top: 40px;
+
+    margin-bottom: 40px;
+}
+
+
+.about > h2 {
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+
+.about > p {
+    color: #6b7280;
+
+    margin-bottom: 25px;
+}
+
+
+.method-cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+
+.method-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    border: 1px solid #e5e7eb;
+}
+
+
+.method-card span {
+    color: #2563eb;
+
+    font-weight: 700;
+
+    font-size: 13px;
+}
+
+
+.method-card h3 {
+    margin-top: 12px;
+
+    margin-bottom: 8px;
+}
+
+
+.method-card p {
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+
+    padding: 30px;
+
+    background: #111827;
+
+    color: white;
+}
+
+
+.footer p:first-child {
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+
+.footer p:last-child {
+    color: #9ca3af;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .method-cards {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 18px 5%;
+    }
+
+
+    .header-subtitle {
+        display: none;
+    }
+
+
+    .container {
+        width: 94%;
+
+        margin-top: 25px;
+    }
+
+
+    .hero {
+        padding: 30px 22px;
+    }
+
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+
+    .method-cards {
+        grid-template-columns: 1fr;
+    }
+
+
+    .panel {
+        padding: 22px;
+    }
+
+}
